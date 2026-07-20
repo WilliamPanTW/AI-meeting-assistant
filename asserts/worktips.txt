@@ -1,0 +1,185 @@
+Term
+
+OEM – Original Equipment Manufacturer
+Manufactures products for other brands based on their designs
+
+JDM – Joint Design Manufacturing
+Client and vendor both design and manufacture
+
+ODM – Original Design Manufacturer
+Designs and manufactures products that others can rebrand
+
+IDM – Integrated Device Manufacturer
+Designs, manufactures, and sells products under its own brand
+
+Customer DRI – Customer Directly Responsible Individual
+The owner of the case/branch (the person who commits the most)
+
+SOW – Statement of Work
+A formal document that defines project scope (responsible, deliverable, and timeline)
+
+Role
+Supplier will review SOP with Amazon PD/MTM/MTE/MDE
+
+PD – Product Development team
+
+MTM – Manufacturing Technical Manager
+
+MTE – Manufacturing Test Engineering Deliverables
+
+MDE – Manufacturing Design Engineering Deliverables
+
+ID (industrial design) – the appearance of product
+
+Process
+FATP (Final Assembly Test & Pack)
+
+Ensure quality, reliability, and ready-to-ship products.
+
+1. Pre-Assembly
+
+PCB assembly – Combine PCB + components → do board-level testing
+
+2. PCBA (Printed Circuit Board Assembly) vs FPCBA (Flex Circuit Board Assembly)
+SMT vs THT
+
+THT (Through-Hole Technology)
+
+Component Mounting: Inserted into PCB holes and soldered on the opposite side
+
+Structure & Size: Larger size, suitable for components requiring strong mechanical structure
+
+Mechanical Strength: Stronger, resistant to vibration and impact
+
+Level of Automation: Often requires manual operation
+
+Soldering Method: Wave soldering
+
+Typical Applications: Products requiring high durability, such as sockets and power supplies
+
+Component Type: THD (Through-Hole Device)
+
+SMT (Surface-Mount Technology)
+
+Component Mounting: Soldered directly onto the PCB surface
+
+Structure & Size: Small size, suitable for miniaturization and high-density design
+
+Mechanical Strength: Weaker mechanical strength
+
+Level of Automation: Highly automated
+
+Soldering Method: Reflow soldering
+
+Typical Applications: Consumer electronics, IoT devices, wearables
+
+Component Type: SMD (Surface-Mount Device)
+
+3. Post-Assembly
+
+Final Assembly, Burn/In or Run/In, Final Testing, Packing, OBA (Out of Box Audit), ship to stock
+
+Automatic production – Most labor jobs should be automated; process needs to consider ROI (return on investment)
+
+Product Development Life Cycle
+
+Each stage takes 2–3 months
+
+VSB – Vendor Support Branch
+Vendor does initial bring-up, drivers
+
+OSB – OS Support Branch
+Your team adapts OS (Yocto/Linux/Android), integrates vendor BSP, configures system services & middleware
+
+POC – Proof of Concept
+Validate idea feasibility
+
+HVT – Hardware Verification Test
+Check hardware robustness & stress behavior
+
+EVT – Engineering Verification Test
+Verify core electrical/mechanical design
+
+DVT – Design Verification Test
+Validate performance & reliability standards
+
+PVT – Production Verification Test
+Trial production run to confirm yield
+
+MP – Mass Production
+Fully locked, ready to ship
+
+EOM – End of Manufacturing
+
+ECO (Engineering Change Order) – Formal process to make any change to the product after design has moved into controlled phases (DVT → PVT → MP)
+
+Software OS develops alpha then beta version depending on vendor app releases; golden sample (GM) is set when everything is completed
+
+BOM (Bill of Materials)
+
+Rough BOM – POC/Prototype: Many parts temporarily chosen for testing only
+
+BOM under validation – EVT: Confirm correct components; identify risk parts
+
+BOM Lock (Frozen) – DVT: BOM is finalized and approved for production
+
+Production BOM – PVT: Used in trial production, should not change
+
+Request for Quote (RFQ) – Enterprise asks potential suppliers/providers to submit price quotations for specific goods or services under defined terms
+
+Manufacture
+
+Line Bring Out (LBO/LBU) – EVT → DVT, very small sample units, set up assembly line, train operators, validate steps (“Can we build it at all?”)
+
+GM (Golden Machine / Golden Sample) – After DVT Freeze, 1–5 reference units, lock cosmetic, assembly, and test standards as QC reference (“The perfect example to copy”)
+
+DFM (Design for Manufacturing)
+
+Design – Easy and cost-effective to build: Simplify parts, standardize, clear tolerances
+
+Process – Efficient and repeatable manufacturing: Use existing factory processes, avoid special tools
+
+Material – Manufacturable and reliable materials: Common materials, stable suppliers, good yield
+
+Environment – Fits real factory conditions: Line capacity, equipment limits, ESD/humidity
+
+Compliance/Testing – Meets required tests and regulations: Add test points, safety standards, automation
+
+Project Manager
+
+BPM – Business Project Manager: Customer management, Request for Quote (RFQ)
+
+OPM – Operation Project Manager: Production, material, shipment schedule
+
+QAPM – Quality Assurance PM: Quality validation, issue tracking
+
+SWPM – Software PM: Software requirements and version management
+
+SCM – Supply Chain Manager: Import/export customs and customs inspection
+
+Meeting Minutes
+
+Summarized action items and DRI for the meeting
+
+RACI Matrix
+
+Responsible – Person or people who do the actual work
+
+Accountable – Person (only one) who owns the task and gives final sign-off
+
+Consulted – Expert(s) who provide feedback or information
+
+Informed – People who need to be kept up-to-date
+
+QA (Quality Assurance)
+Regression Test
+
+When integrating a new component, test the whole system again
+
+Sanity Test
+
+Quick check to ensure specific functionalities work correctly after changes
+
+Smoke Testing (Automated)
+
+Initial, basic check

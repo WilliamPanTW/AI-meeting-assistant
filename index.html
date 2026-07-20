@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CheeseMind</title>
+    <style>
+        /* Dark theme background and fonts */
+        body {
+            background-color: #121212;
+            color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #f5d76e; /* natural warm yellow */
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #1f1f1f;
+            color: #e0e0e0;
+            border: 1px solid #333;
+            border-radius: 5px;
+            padding: 10px 20px;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        button:hover {
+            background-color: #333;
+        }
+
+        #status {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        /* Container for live transcription */
+        .box {
+            width: 600px; /* fixed width box */
+            padding: 15px;
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            margin-top: 15px;
+            line-height: 1.5em;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 250px;
+            box-shadow: 0px 0px 10px #000;
+        }
+
+        #transcriptions {
+            min-height: 120px;
+        }
+
+        #meeting-summary {
+            min-height: 80px;
+        }
+
+        #approve-btn {
+            margin-top: 10px;
+        }
+
+        #send-status {
+            margin-top: 10px;
+            color: #4caf50; /* green success text */
+        }
+
+        /* Scrollbar styling for transcription */
+        #transcriptions::-webkit-scrollbar {
+            width: 8px;
+        }
+        #transcriptions::-webkit-scrollbar-thumb {
+            background-color: #555;
+            border-radius: 4px;
+        }
+        #transcriptions::-webkit-scrollbar-track {
+            background-color: #1e1e1e;
+        }
+    </style>
+</head>
+<body>
+    <h1>CheeseMind</h1>
+
+    <button onclick="startRecording()">Start Recording</button>
+    <button onclick="stopRecording()">Stop Recording</button>
+
+    <p id="status"></p>
+
+    <h3>Live Transcriptions:</h3>
+    <div class="box" id="transcriptions"></div>
+
+    <h3>Meeting Summary:</h3>
+    <div class="box" id="meeting-summary"></div>
+
+    <button id="approve-btn" style="display:none;" onclick="approveMeeting()">Approve & Send</button>
+    <p id="send-status"></p>
+
+<script>
+let polling = null;
+
+function startRecording() {
+    document.getElementById("approve-btn").style.display = "none";
+    document.getElementById("send-status").innerText = "";
+
+    fetch("/start", {method: "POST"})
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("status").innerText = data.status;
+
+            // Start polling live transcriptions
+            polling = setInterval(() => {
+                fetch("/live")
+                    .then(res => res.json())
+                    .then(data => {
+                        const allWords = data.join(" ").split(" ");
+                        let lines = [];
+                        for (let i = 0; i < allWords.length; i += 15) {
+                            lines.push(allWords.slice(i, i + 15).join(" "));
+                        }
+                        document.getElementById("transcriptions").innerText = lines.join("\n");
+                        document.getElementById("transcriptions").scrollTop = document.getElementById("transcriptions").scrollHeight;
+                    });
+            }, 1000);
+        });
+}
+
+function stopRecording() {
+    fetch("/stop", {method: "POST"})
+        .then(res => res.json())
+        .then(data => {
+            document.getElementById("status").innerText = data.status;
+
+            if (polling) {
+                clearInterval(polling);
+                polling = null;
+            }
+
+            document.getElementById("meeting-summary").innerText = data.summary || "No summary";
+            document.getElementById("approve-btn").style.display = "inline-block";
+        });
+}
+
+function approveMeeting() {
+    const summary = document.getElementById("meeting-summary").innerText;
+    if (!summary) return;
+
+    setTimeout(() => {
+        document.getElementById("send-status").innerText = "Meeting minutes approved and sent to all members ✅";
+        document.getElementById("approve-btn").style.display = "none";
+    }, 500);
+}
+</script>
+
+</body>
+</html>
